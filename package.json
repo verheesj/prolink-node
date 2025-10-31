@@ -1,0 +1,40 @@
+{
+  "name": "prolink-node",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "index.d.ts"
+  ],
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "rimraf dist && babel src --out-dir dist --extensions .js",
+    "prepare": "npm run build",
+    "lint": "eslint .",
+    "test": "npm run build && node scripts/smoke.js"
+  },
+  "keywords": [
+    "prolink",
+    "pioneer",
+    "cdj",
+    "rekordbox",
+    "beat",
+    "dj-link"
+  ],
+  "author": "verheesj <jonathan@verhe.es>",
+  "license": "MIT",
+  "description": "Node.js client for Pioneer Pro DJ Link (events: beat, tempo, track, devices)",
+  "devDependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "eslint": "^9.38.0",
+    "rimraf": "^6.1.0"
+  }
+}
